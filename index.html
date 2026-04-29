@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signos de puntuación · Nivel PRO</title>
+
+<style>
+
+:root{
+--bg:#020617;
+--card:#111827;
+--soft:#1e293b;
+--accent:#38bdf8;
+--ok:#22c55e;
+--bad:#ef4444;
+--yellow:#facc15;
+--text:#e5e7eb;
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(180deg,#020617,#0f172a);
+color:var(--text);
+}
+
+.wrap{
+width:min(1200px,95%);
+margin:auto;
+padding:24px;
+}
+
+h1{
+text-align:center;
+font-size:2.9rem;
+margin-bottom:10px;
+}
+
+.sub{
+text-align:center;
+color:#cbd5e1;
+margin-bottom:35px;
+}
+
+.card{
+background:var(--card);
+padding:24px;
+border-radius:24px;
+margin-bottom:30px;
+border:1px solid #1f2937;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+h2{
+color:var(--accent);
+margin-top:0;
+}
+
+.texto{
+background:#0f172a;
+padding:18px;
+border-radius:16px;
+line-height:1.8;
+margin-top:15px;
+font-size:1.05rem;
+}
+
+button{
+background:var(--accent);
+border:none;
+padding:11px 16px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+margin:8px 6px 0 0;
+color:#0f172a;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.feedback{
+display:none;
+margin-top:14px;
+padding:14px;
+border-radius:12px;
+font-weight:bold;
+line-height:1.7;
+}
+
+.ok{
+background:rgba(34,197,94,.15);
+border:1px solid var(--ok);
+color:#86efac;
+}
+
+.bad{
+background:rgba(239,68,68,.15);
+border:1px solid var(--bad);
+color:#fca5a5;
+}
+
+.desplegable{
+display:none;
+background:var(--soft);
+padding:16px;
+border-radius:14px;
+margin-top:14px;
+line-height:1.8;
+}
+
+.final{
+background:linear-gradient(135deg,#0284c7,#2563eb);
+padding:30px;
+border-radius:24px;
+text-align:center;
+margin-top:35px;
+}
+
+.pill{
+display:inline-block;
+background:#0f172a;
+padding:7px 14px;
+border-radius:999px;
+color:var(--yellow);
+font-weight:bold;
+margin-bottom:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h1>✍️ Signos de puntuación</h1>
+
+<p class="sub">
+Aprende jugando con feedback inmediato.
+</p>
+
+<!-- TEORIA -->
+
+<div class="card">
+
+<h2>📘 Recordatorio rápido</h2>
+
+<div class="texto">
+
+🔵 Punto → cierra ideas.<br><br>
+
+🟢 Coma → separa elementos o hace pausas.<br><br>
+
+🟣 Punto y coma → separa ideas relacionadas.<br><br>
+
+🟡 Dos puntos → introducen explicaciones o enumeraciones.<br><br>
+
+⚪ Puntos suspensivos → dejan la idea incompleta.<br><br>
+
+🔴 Raya → introduce diálogos o incisos.<br><br>
+
+🟠 Paréntesis → añaden información extra.
+
+</div>
+
+</div>
+
+<!-- ACTIVIDAD 1 -->
+
+<div class="card">
+
+<span class="pill">Actividad 1</span>
+
+<h2>🔵 ¿Qué signo falta?</h2>
+
+<div class="texto">
+
+Hoy he estudiado mucho ___ mañana descansaré.
+
+</div>
+
+<button onclick="bien('a1','✅ Correcto. El punto separa ideas.')">.</button>
+
+<button onclick="mal('a1','👀 La coma no separa correctamente estas oraciones.')">,</button>
+
+<button onclick="mal('a1','👀 Aquí no hace falta explicación.')">:</button>
+
+<div class="feedback" id="a1"></div>
+
+</div>
+
+<!-- ACTIVIDAD 2 -->
+
+<div class="card">
+
+<span class="pill">Actividad 2</span>
+
+<h2>🟢 Encuentra la coma correcta</h2>
+
+<div class="texto">
+
+He comprado pan leche huevos y fruta.
+
+</div>
+
+<button onclick="bien('a2','🥚 Correcto. La coma separa elementos.')">
+He comprado pan, leche, huevos y fruta.
+</button>
+
+<button onclick="mal('a2','👀 Faltan comas.')">
+He comprado pan leche huevos y fruta.
+</button>
+
+<div class="feedback" id="a2"></div>
+
+</div>
+
+<!-- ACTIVIDAD 3 -->
+
+<div class="card">
+
+<span class="pill">Actividad 3</span>
+
+<h2>🟣 Punto y coma</h2>
+
+<div class="texto">
+
+Todos querían ir al viaje ___ nadie tenía dinero.
+
+</div>
+
+<button onclick="mal('a3','👀 El punto corta demasiado la relación.')">.</button>
+
+<button onclick="bien('a3','✅ Correcto. Relaciona ideas conectadas.')">;</button>
+
+<button onclick="mal('a3','👀 Aquí no introduce enumeración.')">:</button>
+
+<div class="feedback" id="a3"></div>
+
+</div>
+
+<!-- ACTIVIDAD 4 -->
+
+<div class="card">
+
+<span class="pill">Actividad 4</span>
+
+<h2>🟡 Dos puntos</h2>
+
+<div class="texto">
+
+Necesito tres cosas ___ agua comida y mantas.
+
+</div>
+
+<button onclick="mal('a4','👀 La coma no introduce enumeración.')">,</button>
+
+<button onclick="bien('a4','🏆 Correcto. Los dos puntos introducen elementos.')">:</button>
+
+<button onclick="mal('a4','👀 El punto no encaja aquí.')">.</button>
+
+<div class="feedback" id="a4"></div>
+
+</div>
+
+<!-- ACTIVIDAD 5 -->
+
+<div class="card">
+
+<span class="pill">Actividad 5</span>
+
+<h2>⚪ Puntos suspensivos</h2>
+
+<div class="texto">
+
+Yo pensaba que él iba a venir pero…
+
+</div>
+
+<button onclick="bien('a5','✨ Correcto. Los puntos suspensivos dejan la idea abierta.')">...</button>
+
+<button onclick="mal('a5','👀 Aquí no termina totalmente la idea.')">.</button>
+
+<div class="feedback" id="a5"></div>
+
+</div>
+
+<!-- ACTIVIDAD 6 -->
+
+<div class="card">
+
+<span class="pill">Actividad 6</span>
+
+<h2>🔴 La raya</h2>
+
+<div class="texto">
+
+___ ¿Vendrás mañana? ___ preguntó Ana.
+
+</div>
+
+<button onclick="bien('a6','🎭 Correcto. La raya introduce diálogos.')">—</button>
+
+<button onclick="mal('a6','👀 El guion corto no sirve aquí.')">-</button>
+
+<div class="feedback" id="a6"></div>
+
+</div>
+
+<!-- ACTIVIDAD 7 -->
+
+<div class="card">
+
+<span class="pill">Actividad 7</span>
+
+<h2>🟠 Paréntesis</h2>
+
+<div class="texto">
+
+Pedro ___ mi vecino ___ trabaja en un hospital.
+
+</div>
+
+<button onclick="mal('a7','👀 La coma no encierra bien la aclaración.')">,</button>
+
+<button onclick="bien('a7','🏥 Correcto. Los paréntesis añaden información.')">( )</button>
+
+<div class="feedback" id="a7"></div>
+
+</div>
+
+<!-- ACTIVIDAD 8 -->
+
+<div class="card">
+
+<span class="pill">Actividad 8</span>
+
+<h2>🎮 Detecta el error</h2>
+
+<div class="texto">
+
+Marta dijo: mañana iré al cine.
+
+</div>
+
+<button onclick="bien('a8','✅ Correcto. Falta mayúscula después de los dos puntos.')">
+“Mañana” debe ir con mayúscula.
+</button>
+
+<button onclick="mal('a8','👀 El problema no es la coma.')">
+Falta una coma.
+</button>
+
+<div class="feedback" id="a8"></div>
+
+</div>
+
+<!-- ACTIVIDAD 9 -->
+
+<div class="card">
+
+<span class="pill">Actividad 9</span>
+
+<h2>🎯 ¿Qué signo usarías?</h2>
+
+<div class="texto">
+
+Me gusta todo de ese lugar ___ la playa el clima y la comida.
+
+</div>
+
+<button onclick="mal('a9','👀 Aquí se introduce una enumeración.')">;</button>
+
+<button onclick="bien('a9','🌴 Correcto. Los dos puntos introducen elementos.')">:</button>
+
+<button onclick="mal('a9','👀 El punto corta demasiado.')">.</button>
+
+<div class="feedback" id="a9"></div>
+
+</div>
+
+<!-- ACTIVIDAD 10 -->
+
+<div class="card">
+
+<span class="pill">Actividad 10</span>
+
+<h2>🔥 Construye correctamente</h2>
+
+<div class="texto">
+
+hola como estas yo muy bien gracias
+
+</div>
+
+<button onclick="bien('a10','🏆 Perfecto. Has separado correctamente las oraciones.')">
+Hola, ¿cómo estás? Yo muy bien, gracias.
+</button>
+
+<button onclick="mal('a10','👀 Faltan signos importantes.')">
+Hola como estas yo muy bien gracias
+</button>
+
+<div class="feedback" id="a10"></div>
+
+</div>
+
+<!-- RETO FINAL -->
+
+<div class="final">
+
+<h2>👑 MISIÓN FINAL</h2>
+
+<p>
+Escribe un pequeño diálogo donde aparezcan:
+</p>
+
+<p>
+✅ comas<br>
+✅ punto<br>
+✅ dos puntos<br>
+✅ raya<br>
+✅ puntos suspensivos<br>
+✅ paréntesis
+</p>
+
+<button onclick="mostrar('modelo')">📘 Ver modelo</button>
+
+<div class="desplegable" id="modelo">
+
+—Hola, Marta —dijo Pablo—. ¿Vendrás mañana?<br><br>
+
+—No lo sé… Tengo mucho que estudiar (sobre todo Matemáticas).<br><br>
+
+Pablo respondió: “Está bien, ya hablaremos”.
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function bien(id,msg){
+
+let x=document.getElementById(id);
+
+x.style.display="block";
+x.className="feedback ok";
+x.innerHTML=msg;
+
+}
+
+function mal(id,msg){
+
+let x=document.getElementById(id);
+
+x.style.display="block";
+x.className="feedback bad";
+x.innerHTML=msg;
+
+}
+
+function mostrar(id){
+
+let x=document.getElementById(id);
+
+if(x.style.display==="block"){
+x.style.display="none";
+}else{
+x.style.display="block";
+}
+
+}
+
+</script>
+
+</body>
+</html>
